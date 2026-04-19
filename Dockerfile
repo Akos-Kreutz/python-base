@@ -36,15 +36,14 @@ RUN wget https://www.python.org/ftp/python/${PYTHON_VERSION}/Python-${PYTHON_VER
 
 WORKDIR /tmp/Python-${PYTHON_VERSION}
 
-RUN ./configure --with-lto --enable-shared \
- && make -j$(nproc) \
- && make altinstall
+RUN ./configure --enable-shared \
+ && make -j2 \
+ && make altinstall \
+ && ldconfig
 
 RUN PYTHON_MAJOR_MINOR_VERSION=$(echo $PYTHON_VERSION | cut -d. -f1,2) \
  && ln -s /usr/local/bin/python${PYTHON_MAJOR_MINOR_VERSION} /usr/local/bin/python \
  && ln -s /usr/local/bin/pip${PYTHON_MAJOR_MINOR_VERSION} /usr/local/bin/pip
-
-RUN ldconfig
 
 RUN python -m ensurepip \
  && pip install --upgrade pip
