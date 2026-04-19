@@ -36,7 +36,7 @@ RUN wget https://www.python.org/ftp/python/${PYTHON_VERSION}/Python-${PYTHON_VER
 
 WORKDIR /tmp/Python-${PYTHON_VERSION}
 
-RUN ./configure --enable-optimizations --with-lto --enable-shared \
+RUN ./configure --with-lto --enable-shared \
  && make -j$(nproc) \
  && make altinstall
 
